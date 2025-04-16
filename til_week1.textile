@@ -1,0 +1,688 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>1주차 : 기획 - 한세영 ver</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 3px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-block;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1.25em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.highlight-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.highlight-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.highlight-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.highlight-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.highlight-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.highlight-default_background {
+	color: rgba(50, 48, 44, 1);
+}
+.highlight-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.highlight-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.highlight-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.highlight-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.highlight-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.highlight-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.highlight-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.highlight-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.highlight-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(120, 119, 116, 1);
+	fill: rgba(120, 119, 116, 1);
+}
+.block-color-brown {
+	color: rgba(159, 107, 83, 1);
+	fill: rgba(159, 107, 83, 1);
+}
+.block-color-orange {
+	color: rgba(217, 115, 13, 1);
+	fill: rgba(217, 115, 13, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 145, 47, 1);
+	fill: rgba(203, 145, 47, 1);
+}
+.block-color-teal {
+	color: rgba(68, 131, 97, 1);
+	fill: rgba(68, 131, 97, 1);
+}
+.block-color-blue {
+	color: rgba(51, 126, 169, 1);
+	fill: rgba(51, 126, 169, 1);
+}
+.block-color-purple {
+	color: rgba(144, 101, 176, 1);
+	fill: rgba(144, 101, 176, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(212, 76, 71, 1);
+	fill: rgba(212, 76, 71, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(248, 248, 247, 1);
+}
+.block-color-brown_background {
+	background: rgba(244, 238, 238, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 236, 221, 1);
+}
+.block-color-yellow_background {
+	background: rgba(251, 243, 219, 1);
+}
+.block-color-teal_background {
+	background: rgba(237, 243, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(231, 243, 248, 1);
+}
+.block-color-purple_background {
+	background: rgba(248, 243, 252, 1);
+}
+.block-color-pink_background {
+	background: rgba(252, 241, 246, 1);
+}
+.block-color-red_background {
+	background: rgba(253, 235, 236, 1);
+}
+.select-value-color-uiBlue { background-color: undefined; }
+.select-value-color-pink { background-color: rgba(225, 136, 179, 0.27); }
+.select-value-color-purple { background-color: rgba(168, 129, 197, 0.27); }
+.select-value-color-green { background-color: rgba(123, 183, 129, 0.27); }
+.select-value-color-gray { background-color: rgba(84, 72, 49, 0.15); }
+.select-value-color-transparentGray { background-color: undefined; }
+.select-value-color-translucentGray { background-color: undefined; }
+.select-value-color-orange { background-color: rgba(224, 124, 57, 0.27); }
+.select-value-color-brown { background-color: rgba(210, 162, 141, 0.35); }
+.select-value-color-red { background-color: rgba(244, 171, 159, 0.4); }
+.select-value-color-yellow { background-color: rgba(236, 191, 66, 0.39); }
+.select-value-color-blue { background-color: rgba(93, 165, 206, 0.27); }
+.select-value-color-pageGlass { background-color: undefined; }
+.select-value-color-washGlass { background-color: undefined; }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1d677da8-c803-8004-be56-fbacddd1b3d3" class="page sans"><header><h1 class="page-title">1주차 : 기획 - 한세영 ver</h1><p class="page-description"></p></header><div class="page-body"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">요구사항 정의서</summary><div class="indented"><div id="1d677da8-c803-81fe-8c89-e8a0c7eac18c" class="collection-content"><h4 class="collection-title">요구사항</h4><table class="collection-content"><thead><tr><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesSelect"><path d="M8 15.126C11.8623 15.126 15.0615 11.9336 15.0615 8.06445C15.0615 4.20215 11.8623 1.00293 7.99316 1.00293C4.13086 1.00293 0.938477 4.20215 0.938477 8.06445C0.938477 11.9336 4.1377 15.126 8 15.126ZM8 13.7383C4.85547 13.7383 2.33301 11.209 2.33301 8.06445C2.33301 4.91992 4.84863 2.39746 7.99316 2.39746C11.1377 2.39746 13.6738 4.91992 13.6738 8.06445C13.6738 11.209 11.1445 13.7383 8 13.7383ZM7.62402 10.6348C7.79492 10.915 8.20508 10.9287 8.37598 10.6348L10.666 6.73145C10.8574 6.41016 10.7002 6.04102 10.3652 6.04102H5.62793C5.29297 6.04102 5.14941 6.43066 5.32031 6.73145L7.62402 10.6348Z"></path></svg></span>성격</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesSelect"><path d="M8 15.126C11.8623 15.126 15.0615 11.9336 15.0615 8.06445C15.0615 4.20215 11.8623 1.00293 7.99316 1.00293C4.13086 1.00293 0.938477 4.20215 0.938477 8.06445C0.938477 11.9336 4.1377 15.126 8 15.126ZM8 13.7383C4.85547 13.7383 2.33301 11.209 2.33301 8.06445C2.33301 4.91992 4.84863 2.39746 7.99316 2.39746C11.1377 2.39746 13.6738 4.91992 13.6738 8.06445C13.6738 11.209 11.1445 13.7383 8 13.7383ZM7.62402 10.6348C7.79492 10.915 8.20508 10.9287 8.37598 10.6348L10.666 6.73145C10.8574 6.41016 10.7002 6.04102 10.3652 6.04102H5.62793C5.29297 6.04102 5.14941 6.43066 5.32031 6.73145L7.62402 10.6348Z"></path></svg></span>화면</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesTitle"><path d="M0.637695 13.1914C1.0957 13.1914 1.32812 13 1.47852 12.5215L2.24414 10.3887H6.14746L6.90625 12.5215C7.05664 13 7.2959 13.1914 7.74707 13.1914C8.22559 13.1914 8.5332 12.9043 8.5332 12.4531C8.5332 12.2891 8.50586 12.1523 8.44434 11.9678L5.41602 3.79199C5.2041 3.21777 4.82129 2.9375 4.19922 2.9375C3.60449 2.9375 3.21484 3.21777 3.0166 3.78516L-0.0322266 12.002C-0.09375 12.1797 -0.121094 12.3232 -0.121094 12.4668C-0.121094 12.918 0.166016 13.1914 0.637695 13.1914ZM2.63379 9.12402L4.17871 4.68066H4.21973L5.76465 9.12402H2.63379ZM12.2793 13.2324C13.3115 13.2324 14.2891 12.6787 14.7129 11.8037H14.7402V12.5762C14.7471 12.9863 15.0273 13.2393 15.4238 13.2393C15.834 13.2393 16.1143 12.9795 16.1143 12.5215V8.00977C16.1143 6.49902 14.9658 5.52148 13.1543 5.52148C11.7666 5.52148 10.6592 6.08887 10.2695 6.99121C10.1943 7.15527 10.1533 7.3125 10.1533 7.46289C10.1533 7.81152 10.4062 8.04395 10.7686 8.04395C11.0215 8.04395 11.2129 7.94824 11.3496 7.73633C11.7529 6.99121 12.2861 6.65625 13.1064 6.65625C14.0977 6.65625 14.6992 7.20996 14.6992 8.1123V8.67285L12.5664 8.7959C10.7686 8.8916 9.77734 9.69824 9.77734 11.0107C9.77734 12.3369 10.8096 13.2324 12.2793 13.2324ZM12.6621 12.1387C11.8008 12.1387 11.2129 11.667 11.2129 10.9561C11.2129 10.2725 11.7598 9.82129 12.7578 9.75977L14.6992 9.62988V10.3203C14.6992 11.3457 13.7969 12.1387 12.6621 12.1387Z"></path></svg></span>기능</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesText"><path d="M1.56738 3.25879H14.4258C14.7676 3.25879 15.0479 2.97852 15.0479 2.63672C15.0479 2.29492 14.7744 2.02148 14.4258 2.02148H1.56738C1.21875 2.02148 0.952148 2.29492 0.952148 2.63672C0.952148 2.97852 1.22559 3.25879 1.56738 3.25879ZM1.56738 6.84082H14.4258C14.7676 6.84082 15.0479 6.56055 15.0479 6.21875C15.0479 5.87695 14.7744 5.60352 14.4258 5.60352H1.56738C1.21875 5.60352 0.952148 5.87695 0.952148 6.21875C0.952148 6.56055 1.22559 6.84082 1.56738 6.84082ZM1.56738 10.4229H14.4258C14.7676 10.4229 15.0479 10.1426 15.0479 9.80078C15.0479 9.45898 14.7744 9.18555 14.4258 9.18555H1.56738C1.21875 9.18555 0.952148 9.45898 0.952148 9.80078C0.952148 10.1426 1.22559 10.4229 1.56738 10.4229ZM1.56738 14.0049H8.75879C9.10059 14.0049 9.38086 13.7246 9.38086 13.3828C9.38086 13.041 9.10742 12.7676 8.75879 12.7676H1.56738C1.21875 12.7676 0.952148 13.041 0.952148 13.3828C0.952148 13.7246 1.22559 14.0049 1.56738 14.0049Z"></path></svg></span>설명</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesSelect"><path d="M8 15.126C11.8623 15.126 15.0615 11.9336 15.0615 8.06445C15.0615 4.20215 11.8623 1.00293 7.99316 1.00293C4.13086 1.00293 0.938477 4.20215 0.938477 8.06445C0.938477 11.9336 4.1377 15.126 8 15.126ZM8 13.7383C4.85547 13.7383 2.33301 11.209 2.33301 8.06445C2.33301 4.91992 4.84863 2.39746 7.99316 2.39746C11.1377 2.39746 13.6738 4.91992 13.6738 8.06445C13.6738 11.209 11.1445 13.7383 8 13.7383ZM7.62402 10.6348C7.79492 10.915 8.20508 10.9287 8.37598 10.6348L10.666 6.73145C10.8574 6.41016 10.7002 6.04102 10.3652 6.04102H5.62793C5.29297 6.04102 5.14941 6.43066 5.32031 6.73145L7.62402 10.6348Z"></path></svg></span>관련</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesText"><path d="M1.56738 3.25879H14.4258C14.7676 3.25879 15.0479 2.97852 15.0479 2.63672C15.0479 2.29492 14.7744 2.02148 14.4258 2.02148H1.56738C1.21875 2.02148 0.952148 2.29492 0.952148 2.63672C0.952148 2.97852 1.22559 3.25879 1.56738 3.25879ZM1.56738 6.84082H14.4258C14.7676 6.84082 15.0479 6.56055 15.0479 6.21875C15.0479 5.87695 14.7744 5.60352 14.4258 5.60352H1.56738C1.21875 5.60352 0.952148 5.87695 0.952148 6.21875C0.952148 6.56055 1.22559 6.84082 1.56738 6.84082ZM1.56738 10.4229H14.4258C14.7676 10.4229 15.0479 10.1426 15.0479 9.80078C15.0479 9.45898 14.7744 9.18555 14.4258 9.18555H1.56738C1.21875 9.18555 0.952148 9.45898 0.952148 9.80078C0.952148 10.1426 1.22559 10.4229 1.56738 10.4229ZM1.56738 14.0049H8.75879C9.10059 14.0049 9.38086 13.7246 9.38086 13.3828C9.38086 13.041 9.10742 12.7676 8.75879 12.7676H1.56738C1.21875 12.7676 0.952148 13.041 0.952148 13.3828C0.952148 13.7246 1.22559 14.0049 1.56738 14.0049Z"></path></svg></span>비고</th></tr></thead><tbody><tr id="1d677da8-c803-819c-aef7-f0e8bbc71e45"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-pink">로그인</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803819caef7f0e8bbc71e45?pvs=21">이메일 입력/비밀번호 입력</a></td><td class="cell-Qq_{">사용자가 계정 이메일과 비밀번호를 입력하는 텍스트 필드를 제공해야한다.</td><td class="cell-^Q\I"><span class="selected-value select-value-color-orange">FE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80ee-b21f-ed4d33013af3"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-pink">로그인</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380eeb21fed4d33013af3?pvs=21">로그인 버튼 클릭</a></td><td class="cell-Qq_{">입력된 정보로 로그인 버튼을 클릭해 로그인을 시도한다.</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80b4-bcbf-df75f391e433"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-default">더보기</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380b4bcbfdf75f391e433?pvs=21">로그아웃</a></td><td class="cell-Qq_{">로그아웃</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8055-bfb4-f49cce34ebdf"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-red">회원가입</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038055bfb4f49cce34ebdf?pvs=21">신규 계정 생성을 위한 이메일/비밀번호 입력</a></td><td class="cell-Qq_{">사용자가 계정 이메일과 비밀번호를 입력하는 텍스트 필드를 제공해야한다.</td><td class="cell-^Q\I"><span class="selected-value select-value-color-orange">FE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8050-adf4-cadc69c170fc"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-red">회원가입</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038050adf4cadc69c170fc?pvs=21">이메일 중복 테스트 </a></td><td class="cell-Qq_{">기존에 가입된 이메일인지 확인해야한다.</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8074-bd7c-df804497549e"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-red">회원가입</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038074bd7cdf804497549e?pvs=21">회원가입 버튼 클릭</a></td><td class="cell-Qq_{">사용자가 계정 이메일과 비밀번호를 입력하는 텍스트 필드를 제공해야한다.</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-801e-8dfa-f171ab31afed"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-yellow">친구목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803801e8dfaf171ab31afed?pvs=21">친구검색</a></td><td class="cell-Qq_{">등록된 친구를 이름/닉네임으로 검색하는 기능</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8030-99a8-cecb659a2bc6"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-yellow">친구목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803803099a8cecb659a2bc6?pvs=21">새 친구 요청 알림</a></td><td class="cell-Qq_{">새로운 친구 요청 수를 표시하는 알림기능</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80d2-82dd-e753c7f64aed"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-yellow">친구목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380d282dde753c7f64aed?pvs=21">내 닉네임/상태 표시</a></td><td class="cell-Qq_{">사용자 자신이 닉네임과 상태 메시지 표시</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8026-9f45-e850f95721f0"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-yellow">친구목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380269f45e850f95721f0?pvs=21">친구 목록 표시</a></td><td class="cell-Qq_{">등록된 친구들의 목록 표시(프로필 이미지, 이름, 상태 메시지)</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80b5-a2da-c6631101f53a"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-yellow">친구목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380b5a2dac6631101f53a?pvs=21">온라인 상태 표시</a></td><td class="cell-Qq_{">친구의 온라인/오프라인 상태 또는 최근 접속 시간 표시</td><td class="cell-^Q\I"><span class="selected-value select-value-color-gray">BE</span></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80f5-b973-f56ad18043f5"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-orange">친구추가</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380f5b973f56ad18043f5?pvs=21">아이디 검색</a></td><td class="cell-Qq_{">아이디 또는 ID 로 사용자 검색 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80c3-a23c-c355f10715d3"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-orange">친구추가</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380c3a23cc355f10715d3?pvs=21">검색 결과 표시</a></td><td class="cell-Qq_{">검색된 사용자 정보 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-808b-9d17-ead2d1ea819f"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-orange">친구추가</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803808b9d17ead2d1ea819f?pvs=21">친구 추가 버튼</a></td><td class="cell-Qq_{">검색된 사용자를 친구로 추가하는 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8085-9e73-fd9e60176e00"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-orange">친구추가</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380859e73fd9e60176e00?pvs=21">친구 요청 목록</a></td><td class="cell-Qq_{">친구 요청을 보낸/받은 사용자 목록 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-803b-9119-d82773cc43b7"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-orange">친구추가</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803803b9119d82773cc43b7?pvs=21">친구 요청 수락 / 거절</a></td><td class="cell-Qq_{">친구 요청에 대한 수락/거절 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80b9-8e43-edc073dcf6f7"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-green">채팅 목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380b98e43edc073dcf6f7?pvs=21">채팅방 목록</a></td><td class="cell-Qq_{">사용자가 참여 중인 채팅방 목룍 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80c0-a90a-c1e421d1b314"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-green">채팅 목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380c0a90ac1e421d1b314?pvs=21">읽지 않은 메시지 수</a></td><td class="cell-Qq_{">채팅방별 읽지 않은 메시지 수 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8011-a95d-e3ca6af6b8f1"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-green">채팅 목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038011a95de3ca6af6b8f1?pvs=21">최근 메시지</a></td><td class="cell-Qq_{">각 채팅방의 최근 메시지 미리보기 제공</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80bd-8d85-f43cbfd12521"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-green">채팅 목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380bd8d85f43cbfd12521?pvs=21">최근 활동 시간</a></td><td class="cell-Qq_{">(채팅방 미리보기 메시지 기준) 최근 활동 시간 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8037-93c1-c94749e62d08"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-green">채팅 목록</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803803793c1c94749e62d08?pvs=21">새 채팅방 생성</a></td><td class="cell-Qq_{">+버튼을 통한 새 채팅방 생성</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8087-8419-cfb179f78ed3"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380878419cfb179f78ed3?pvs=21">메시지 전송</a></td><td class="cell-Qq_{">텍스트 메시지 전송</td><td class="cell-^Q\I"></td><td class="cell-IhJd">실시간 통신</td></tr><tr id="1d677da8-c803-8067-a67a-e8a2f4d56f2a"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038067a67ae8a2f4d56f2a?pvs=21">메시지 수신</a></td><td class="cell-Qq_{">다른 사용자가 보낸 메시지 수신 및 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd">몇명이 안읽었는지 체크할건지?</td></tr><tr id="1d677da8-c803-80b2-bfd9-de479aa8d426"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380b2bfd9de479aa8d426?pvs=21">사진 전송</a></td><td class="cell-Qq_{">사진 파일 업로드 및 전송</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-805d-8bd0-c96efecbbfec"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803805d8bd0c96efecbbfec?pvs=21">서류 전송</a></td><td class="cell-Qq_{">파일 업로드 및 전송 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8064-87fc-f7dfa85cf705"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803806487fcf7dfa85cf705?pvs=21">미디어 프리뷰</a></td><td class="cell-Qq_{">전송된 사진/서류 미리보기?</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-8058-a6c5-d83c3b9426ef"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038058a6c5d83c3b9426ef?pvs=21">파일 다운로드</a></td><td class="cell-Qq_{">전송된 파일 다운로드</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-801b-8fc2-cffe5cf4b18a"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803801b8fc2cffe5cf4b18a?pvs=21">메시지 타임 스탬프</a></td><td class="cell-Qq_{">메시지 전송 시간 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-809b-9c16-ecc9ea60358e"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-blue">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803809b9c16ecc9ea60358e?pvs=21">읽음 확인</a></td><td class="cell-Qq_{">메시지 읽음 상태 확인 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80aa-9da8-d54fc772951a"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-gray">채팅 검색</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380aa9da8d54fc772951a?pvs=21">키워드 검색</a></td><td class="cell-Qq_{">채팅 내용을 키워드로 검색</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-807c-bdb9-d2bdf71629fd"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-gray">채팅 검색</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803807cbdb9d2bdf71629fd?pvs=21">검색 필터</a></td><td class="cell-Qq_{">전체/사진/파일/URL 등 검색 필터 선택 기능</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-802d-9ebf-fa3ff8f96548"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-gray">채팅 검색</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803802d9ebffa3ff8f96548?pvs=21">검색 결과 표시</a></td><td class="cell-Qq_{">검색된 메시지와 해당 맥락 표시</td><td class="cell-^Q\I"></td><td class="cell-IhJd"></td></tr><tr id="1d677da8-c803-80bb-9b1b-f27ce8256d61"><td class="cell-PPnC"><span class="selected-value select-value-color-blue">기능</span></td><td class="cell-^idc"><span class="selected-value select-value-color-gray">채팅 검색</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380bb9b1bf27ce8256d61?pvs=21">검색 결과 정렬</a></td><td class="cell-Qq_{"></td><td class="cell-^Q\I"></td><td class="cell-IhJd">벡엔드일까 프론트일까?</td></tr></tbody></table><br/><br/></div></div></details><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">유저 시나리오</summary><div class="indented"><h2 id="1d677da8-c803-805f-b251-f4a2ca8891c4" class="">1. 로그인 및 회원가입</h2><ol type="1" id="1d677da8-c803-801d-85b9-c2b900db4ddd" class="numbered-list" start="1"><li>로그인 화면 진입</li></ol><ol type="1" id="1d677da8-c803-80df-a116-fce092b160f9" class="numbered-list" start="2"><li>기존 가입 정보 확인<ol type="a" id="1d677da8-c803-80c3-b1ba-e428d3c85bef" class="numbered-list" start="1"><li>있으면 아이디, 비밀번호 입력하여 로그인</li></ol><ol type="a" id="1d677da8-c803-80e0-b63d-de63dfb1503e" class="numbered-list" start="2"><li>없으면 회원가입 버튼 클릭</li></ol></li></ol><ol type="1" id="1d677da8-c803-8099-997a-dddea7f71159" class="numbered-list" start="3"><li>회원가입 화면에서 정보 입력<ol type="a" id="1d677da8-c803-8004-a97c-ebbfd14d5cbe" class="numbered-list" start="1"><li>이메일 입력</li></ol><ol type="a" id="1d677da8-c803-8033-a3fe-c5edbc6f158d" class="numbered-list" start="2"><li>비밀번호 입력</li></ol><ol type="a" id="1d677da8-c803-80c0-bf50-f5f39fc7cf66" class="numbered-list" start="3"><li>비밀번호 확인</li></ol><ol type="a" id="1d677da8-c803-809c-9fae-f267645e1da5" class="numbered-list" start="4"><li>닉네임 입력</li></ol><ol type="a" id="1d677da8-c803-80c9-80bf-ec316d0d295f" class="numbered-list" start="5"><li>프로필 이미지 설정(선택)</li></ol></li></ol><ol type="1" id="1d677da8-c803-8022-a969-ede9e475f6cd" class="numbered-list" start="4"><li>가입하기 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-8065-976f-e971a0acba72" class="numbered-list" start="5"><li>채팅 목록 화면으로 진입</li></ol><h2 id="1d677da8-c803-80b6-b192-e91a6fa341f8" class="">2. 친구 추가</h2><ol type="1" id="1d677da8-c803-8068-a168-d55b38787661" class="numbered-list" start="1"><li>친구 목록 화면에서 친구 추가 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-805e-9866-c23c302abc8a" class="numbered-list" start="2"><li>친구 추가 화면으로 이동</li></ol><ol type="1" id="1d677da8-c803-80b9-956b-f86d6eff1652" class="numbered-list" start="3"><li>검색창에 ID 또는 이름 입력</li></ol><ol type="1" id="1d677da8-c803-8089-b319-ee29ccf356ce" class="numbered-list" start="4"><li>검색 결과에서 원하는 사용자 확인</li></ol><ol type="1" id="1d677da8-c803-8037-8997-df0ce120f70a" class="numbered-list" start="5"><li>친구 추가 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-8017-b980-e357d83b342a" class="numbered-list" start="6"><li>친구 요청 발송 완료</li></ol><ol type="1" id="1d677da8-c803-8070-9f1c-f1fafe154f62" class="numbered-list" start="7"><li>친구 요청 수락 시 친구 목록에 추가됨</li></ol><h2 id="1d677da8-c803-80b5-aa92-d7f920a6ae76" class="">3. 친구 요청 수락/거절</h2><ol type="1" id="1d677da8-c803-8034-b7b3-cbde9bb71103" class="numbered-list" start="1"><li>친구 추가 화면의 친구 요청 목록 확인</li></ol><ol type="1" id="1d677da8-c803-8048-998f-c8a6c48165de" class="numbered-list" start="2"><li>친구 요청을 보낸 사용자 정보 확인</li></ol><ol type="1" id="1d677da8-c803-8004-be4d-db053a4f5a88" class="numbered-list" start="3"><li>수락 또는 거절 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80d3-9714-fbba801bd85e" class="numbered-list" start="4"><li>수락 시 친구 목록에 추가</li></ol><ol type="1" id="1d677da8-c803-80da-96f1-d30409f30eb5" class="numbered-list" start="5"><li>거절 시 요청 목록에서 제거</li></ol><h2 id="1d677da8-c803-8039-b060-e353fd056cd0" class="">4. 새 채팅방 생성</h2><ol type="1" id="1d677da8-c803-802e-96da-dbe113114420" class="numbered-list" start="1"><li>채팅 목록 화면에서 우측 상단 + 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-8064-9e15-dc26368292e0" class="numbered-list" start="2"><li>채팅할 친구 선택 화면으로 이동</li></ol><ol type="1" id="1d677da8-c803-8035-ba10-e5215207a070" class="numbered-list" start="3"><li>채팅방에 초대할 친구 선택(한 명 또는 여러 명)</li></ol><ol type="1" id="1d677da8-c803-80d1-ae50-e8d9f3847986" class="numbered-list" start="4"><li>확인 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80a4-bfca-e60e56366c42" class="numbered-list" start="5"><li>새 채팅방 생성 완료</li></ol><ol type="1" id="1d677da8-c803-800a-a3fb-fba433237b44" class="numbered-list" start="6"><li>생성된 채팅방으로 자동 진입</li></ol><h2 id="1d677da8-c803-8090-bcf7-cff2091d9d43" class="">5. 채팅방 시작</h2><ol type="1" id="1d677da8-c803-8061-8fe0-c833472dd9db" class="numbered-list" start="1"><li>친구 목록에서 채팅을 시작할 친구 선택<br/>또는 새로 생성된 채팅방으로 진입<br/></li></ol><ol type="1" id="1d677da8-c803-80a0-b018-cc242d870284" class="numbered-list" start="2"><li>메시지 입력창에 텍스트 입력</li></ol><ol type="1" id="1d677da8-c803-8079-a111-c68364e5cb54" class="numbered-list" start="3"><li>전송 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80d6-ac6e-d27416d37824" class="numbered-list" start="4"><li>메시지 전송 및 상대방에게 표시</li></ol><h2 id="1d677da8-c803-803c-bc32-f756e14e8a49" class="">6. 미디어 파일 전송</h2><ol type="1" id="1d677da8-c803-80ac-af2f-fe1cdda05d7d" class="numbered-list" start="1"><li>채팅방 화면에서 + 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80ed-af9b-f6a117c89062" class="numbered-list" start="2"><li>사진/파일 등 미디어 타입 선택</li></ol><ol type="1" id="1d677da8-c803-806e-a666-e24a34c6ee18" class="numbered-list" start="3"><li>갤러리/파일 탐색기에서 파일 선택</li></ol><ol type="1" id="1d677da8-c803-808a-8451-fb04078c3e08" class="numbered-list" start="4"><li>미리보기 확인</li></ol><ol type="1" id="1d677da8-c803-8092-ace5-f01fa9d36ff2" class="numbered-list" start="5"><li>전송 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80ac-9b95-e063577ab0f8" class="numbered-list" start="6"><li>파일 업로드 및 전송 완료</li></ol><ol type="1" id="1d677da8-c803-80ed-a7b4-fc65d3260826" class="numbered-list" start="7"><li>메시지 창에 미디어 파일 썸네일/아이콘 표시</li></ol><h2 id="1d677da8-c803-8079-bf33-c73c5e35faa3" class="">7. 이모티콘 전송</h2><ol type="1" id="1d677da8-c803-8008-945b-c58fbb187e84" class="numbered-list" start="1"><li>채팅방 화면에서 이모티콘 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80e4-b900-feb64bc3db06" class="numbered-list" start="2"><li>이모티콘 목록에서 원하는 이모티콘 선택</li></ol><ol type="1" id="1d677da8-c803-8090-aba2-c28bb8b6ec86" class="numbered-list" start="3"><li>이모티콘 전송</li></ol><ol type="1" id="1d677da8-c803-804c-a662-e7144c613c5b" class="numbered-list" start="4"><li>메시지 창에 이모티콘 표시</li></ol><h2 id="1d677da8-c803-8086-895a-ee15c38d2160" class="">8. 채팅 내용 검색</h2><ol type="1" id="1d677da8-c803-80b1-bec9-faa2cc5c52c2" class="numbered-list" start="1"><li>채팅 목록 화면에서 검색 아이콘 클릭</li></ol><ol type="1" id="1d677da8-c803-802e-9a04-cb7e717cf673" class="numbered-list" start="2"><li>채팅 검색 화면으로 이동</li></ol><ol type="1" id="1d677da8-c803-80f0-bcb3-fcebf7eb676f" class="numbered-list" start="3"><li>검색어 입력</li></ol><ol type="1" id="1d677da8-c803-8059-9eff-c68ae553172c" class="numbered-list" start="4"><li>필터 선택(전체/사진/파일/URL)</li></ol><ol type="1" id="1d677da8-c803-80bf-88b4-c65b87029111" class="numbered-list" start="5"><li>검색 결과 확인</li></ol><ol type="1" id="1d677da8-c803-80d4-8a10-f2cd96ab631a" class="numbered-list" start="6"><li>검색 결과 항목 클릭 시 해당 메시지가 있는 채팅방으로 이동</li></ol><h2 id="1d677da8-c803-80be-9554-dbbf8dc6f583" class="">9. 채팅방 나가기</h2><ol type="1" id="1d677da8-c803-8088-971d-ea1a5c572036" class="numbered-list" start="1"><li>채팅방 화면에서 메뉴 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-80c9-b298-e8a9ec85f3e9" class="numbered-list" start="2"><li>&quot;채팅방 나가기&quot; 옵션 선택</li></ol><ol type="1" id="1d677da8-c803-8099-b598-d13ccfb648de" class="numbered-list" start="3"><li>확인 메시지에 동의</li></ol><ol type="1" id="1d677da8-c803-8049-abdc-e424746762de" class="numbered-list" start="4"><li>채팅방에서 나가기 완료</li></ol><ol type="1" id="1d677da8-c803-80e3-a01b-d821b70f807c" class="numbered-list" start="5"><li>채팅 목록 화면으로 돌아감</li></ol><h2 id="1d677da8-c803-8087-b17c-c2e0c0a23739" class="">10. 프로필 업데이트</h2><ol type="1" id="1d677da8-c803-807c-b9bd-d1cd48b89719" class="numbered-list" start="1"><li>설정 메뉴 진입</li></ol><ol type="1" id="1d677da8-c803-80a9-8e49-f6c374ec6404" class="numbered-list" start="2"><li>프로필 설정 선택</li></ol><ol type="1" id="1d677da8-c803-8058-9918-fba891afce6d" class="numbered-list" start="3"><li>닉네임, 상태 메시지, 프로필 이미지 수정</li></ol><ol type="1" id="1d677da8-c803-8036-904a-f977185ff6e7" class="numbered-list" start="4"><li>저장 버튼 클릭</li></ol><ol type="1" id="1d677da8-c803-8000-876f-c4ffefee2d6c" class="numbered-list" start="5"><li>프로필 정보 업데이트 완료</li></ol><h2 id="1d677da8-c803-804a-81ae-dcc71c99e53c" class="">11. 로그아웃</h2><ol type="1" id="1d677da8-c803-806f-8c6d-f57df485215d" class="numbered-list" start="1"><li>설정 메뉴 진입</li></ol><ol type="1" id="1d677da8-c803-8014-ba35-cbca77413d11" class="numbered-list" start="2"><li>로그아웃 옵션 선택</li></ol><ol type="1" id="1d677da8-c803-803d-8850-dc85c4021f2f" class="numbered-list" start="3"><li>확인 메시지에 동의</li></ol><ol type="1" id="1d677da8-c803-80e5-a4fb-f45e85323bbe" class="numbered-list" start="4"><li>로그아웃 완료</li></ol><ol type="1" id="1d677da8-c803-8030-aea3-fff58ff35b1f" class="numbered-list" start="5"><li>로그인 화면으로 돌아감</li></ol></div></details><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Entity(도메인 문서)</summary><div class="indented"><h2 id="1d677da8-c803-8034-b080-d7ef1ebd50a4" class="">1. 유저(User)</h2><p id="1d677da8-c803-80a3-8609-dc04a045e26a" class="">유저는 이메일을 통해 가입되며 KakaoTalk 서비스를 이용하는 사용자를 뜻한다.</p><ul id="1d677da8-c803-8086-bd21-c3b9a6f84223" class="bulleted-list"><li style="list-style-type:disc"><strong>회원가입</strong>: 유저는 이메일, 비밀번호, 닉네임을 입력하여 가입한다. 추가로 프로필 이미지를 설정할 수 있다.</li></ul><ul id="1d677da8-c803-80fb-9736-c91fb9a0affa" class="bulleted-list"><li style="list-style-type:disc"><strong>로그인</strong>: 유저는 이메일과 비밀번호로 로그인한다.</li></ul><ul id="1d677da8-c803-8021-991d-fcd591b1c5c2" class="bulleted-list"><li style="list-style-type:disc"><strong>로그아웃</strong>: 유저는 로그아웃을 한다. 로그아웃 시 서비스 기능을 사용하지 못한다.</li></ul><ul id="1d677da8-c803-80b6-a501-dbec6790b749" class="bulleted-list"><li style="list-style-type:disc"><strong>프로필 관리</strong>: 유저는 닉네임, 상태 메시지, 프로필 이미지를 관리할 수 있다.</li></ul><ul id="1d677da8-c803-806d-b19b-d778a8713899" class="bulleted-list"><li style="list-style-type:disc"><strong>온라인 상태</strong>: 유저는 온라인, 오프라인 상태 정보를 갖는다.</li></ul><h2 id="1d677da8-c803-80bc-b0d4-e989449c99e2" class="">2. 친구(Friend)</h2><p id="1d677da8-c803-80da-89c5-f97c2ceb1fa7" class="">친구는 유저 간의 관계를 나타내며, 상호 승인된 관계를 의미한다.</p><ul id="1d677da8-c803-80b1-a70f-f601d7d3fdd2" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 검색</strong>: 유저는 ID 또는 이름으로 다른 유저를 검색할 수 있다.</li></ul><ul id="1d677da8-c803-8087-bfd1-c6e50cc12019" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 요청</strong>: 유저는 다른 유저에게 친구 요청을 보낼 수 있다.</li></ul><ul id="1d677da8-c803-8031-a275-cb996f887a48" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 수락/거절</strong>: 유저는 받은 친구 요청을 수락하거나 거절할 수 있다.</li></ul><ul id="1d677da8-c803-807d-89b3-e8d52dda7713" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 목록</strong>: 유저는 자신의 친구 목록을 조회할 수 있다.</li></ul><ul id="1d677da8-c803-80a1-881a-dca930893c3d" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 삭제</strong>: 유저는 친구 관계를 삭제할 수 있다.</li></ul><h2 id="1d677da8-c803-8099-a40d-d9e89146e26d" class="">3. 채팅방(ChatRoom)</h2><p id="1d677da8-c803-809b-97f7-f4ba14f442fa" class="">채팅방은 두 명 이상의 유저가 메시지를 주고받는 공간이다.</p><ul id="1d677da8-c803-8003-926d-daad3ed43b12" class="bulleted-list"><li style="list-style-type:disc"><strong>채팅방 생성</strong>: 유저는 한 명 이상의 친구와 채팅방을 생성할 수 있다. 채팅 목록 화면의 + 버튼을 통해 새 채팅방을 시작할 수 있다.</li></ul><ul id="1d677da8-c803-80b8-8e7f-f8da9af5fe26" class="bulleted-list"><li style="list-style-type:disc"><strong>채팅방 참여</strong>: 유저는 초대를 통해 채팅방에 참여할 수 있다.</li></ul><ul id="1d677da8-c803-8050-96e8-c85e4889d424" class="bulleted-list"><li style="list-style-type:disc"><strong>채팅방 퇴장</strong>: 유저는 채팅방에서 나갈 수 있다.</li></ul><ul id="1d677da8-c803-8060-89d8-e4cdea28f3e6" class="bulleted-list"><li style="list-style-type:disc"><strong>채팅방 목록</strong>: 유저는 자신이 참여 중인 채팅방 목록을 조회할 수 있다.</li></ul><ul id="1d677da8-c803-805a-b844-e11f8ee65113" class="bulleted-list"><li style="list-style-type:disc"><strong>채팅방 정보</strong>: 채팅방은 참여자 목록, 생성 시간, 마지막 활동 시간 등의 정보를 갖는다.</li></ul><h2 id="1d677da8-c803-80c2-9344-d86bba91c67d" class="">4. 메시지(Message)</h2><p id="1d677da8-c803-801a-920c-e715f5a59a87" class="">메시지는 채팅방 내에서 유저가 전송하는 다양한 형태의 콘텐츠이다.</p><ul id="1d677da8-c803-80cd-97b6-cbaa3284a9be" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 전송</strong>: 유저는 채팅방에 텍스트, 이모티콘, 사진, 파일 등의 메시지를 전송할 수 있다.</li></ul><ul id="1d677da8-c803-80ec-aeee-deef9b1ab8b6" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 수신</strong>: 유저는 채팅방에서 다른 유저가 보낸 메시지를 수신할 수 있다.</li></ul><ul id="1d677da8-c803-80b6-975d-e9203c1339ec" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 읽음 확인</strong>: 메시지는, 전송 시간, 읽음 상태 등의 정보를 갖는다.</li></ul><ul id="1d677da8-c803-8085-84c5-fd5c62b8ef46" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 타입</strong>: 메시지는 텍스트, 이모티콘, 사진, 파일, URL 등 다양한 타입을 가질 수 있다.</li></ul><ul id="1d677da8-c803-8083-8624-d74a4962edf3" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 삭제</strong>: 유저는 자신이 보낸 메시지를 삭제할 수 있다.</li></ul><h2 id="1d677da8-c803-807c-99fa-cb4708eb4ae7" class="">5. 미디어(Media)</h2><p id="1d677da8-c803-80ce-973b-c56a9a67f4ac" class="">미디어는 사진, 문서 등 채팅방에서 공유되는 파일을 의미한다.</p><ul id="1d677da8-c803-8098-8fa0-f380ec09d8a8" class="bulleted-list"><li style="list-style-type:disc"><strong>미디어 업로드</strong>: 유저는 채팅방에 다양한 형식의 파일을 업로드할 수 있다.</li></ul><ul id="1d677da8-c803-80fc-ae10-cf3c7b3cf2b8" class="bulleted-list"><li style="list-style-type:disc"><strong>미디어 다운로드</strong>: 유저는 채팅방에 공유된 파일을 다운로드할 수 있다.</li></ul><ul id="1d677da8-c803-8022-a6a2-c0458a6dbe61" class="bulleted-list"><li style="list-style-type:disc"><strong>미디어 미리보기</strong>: 유저는 업로드된 미디어의 미리보기를 확인할 수 있다.</li></ul><ul id="1d677da8-c803-8067-8800-f9fb2c701f08" class="bulleted-list"><li style="list-style-type:disc"><strong>미디어 저장</strong>: 업로드된 미디어는 서버에 저장되며 고유 URL을 갖는다.</li></ul><ul id="1d677da8-c803-80a4-8831-cf8bc78a96ad" class="bulleted-list"><li style="list-style-type:disc"><strong>미디어 타입</strong>: 미디어는 이미지, 문서, 동영상 등 다양한 타입을 가질 수 있다.</li></ul><h2 id="1d677da8-c803-8046-823a-f305676a355d" class="">6. 검색(Search)</h2><p id="1d677da8-c803-8039-8470-f18ef60b29b3" class="">검색은 채팅 내용, 친구, 채팅방 등을 찾는 기능이다.</p><ul id="1d677da8-c803-80b3-aa0f-e5694ebe201a" class="bulleted-list"><li style="list-style-type:disc"><strong>키워드 검색</strong>: 유저는 특정 키워드로 채팅 내용을 검색할 수 있다.</li></ul><ul id="1d677da8-c803-80ef-ae4c-f6bbb5c1befe" class="bulleted-list"><li style="list-style-type:disc"><strong>필터 검색</strong>: 유저는 전체, 사진, 파일, URL 등의 필터를 적용하여 검색할 수 있다.</li></ul><ul id="1d677da8-c803-8071-a2cf-d52038a03ffd" class="bulleted-list"><li style="list-style-type:disc"><strong>검색 결과</strong>: 검색 결과는 시간 순으로 정렬되며, 검색어가 강조 표시된다.</li></ul><ul id="1d677da8-c803-80fa-bcbb-e027269299cb" class="bulleted-list"><li style="list-style-type:disc"><strong>검색 인덱스</strong>: 검색을 위한 인덱스가 구축되어 빠른 검색이 가능하다.</li></ul><ul id="1d677da8-c803-8017-b945-ef02b4748c64" class="bulleted-list"><li style="list-style-type:disc"><strong>검색 이동</strong>: 유저는 검색 결과를 클릭하여 해당 메시지가 있는 채팅방으로 이동할 수 있다.</li></ul><h2 id="1d677da8-c803-8011-b10b-f18667b6a30b" class="">7. 알림(Notification)</h2><p id="1d677da8-c803-8041-91d7-dc1a15cc5f32" class="">알림은 유저에게 중요한 이벤트를 전달하는 기능이다.</p><ul id="1d677da8-c803-80bb-8310-f02f09c94703" class="bulleted-list"><li style="list-style-type:disc"><strong>메시지 알림</strong>: 새로운 메시지가 도착하면 유저에게 알림이 전송된다.</li></ul><ul id="1d677da8-c803-805a-8870-f51a94aabfd7" class="bulleted-list"><li style="list-style-type:disc"><strong>친구 요청 알림</strong>: 친구 요청이 도착하면 유저에게 알림이 전송된다.</li></ul><ul id="1d677da8-c803-802f-8065-ecefc885ac74" class="bulleted-list"><li style="list-style-type:disc"><strong>읽지 않은 메시지</strong>: 각 채팅방별 읽지 않은 메시지 수가 표시된다.</li></ul><ul id="1d677da8-c803-8071-b421-db586615c0ab" class="bulleted-list"><li style="list-style-type:disc"><strong>알림 설정</strong>: 유저는 알림 수신 여부 및 방식을 설정할 수 있다.</li></ul><ul id="1d677da8-c803-8010-96bf-fd80a42226a1" class="bulleted-list"><li style="list-style-type:disc"><strong>푸시 알림</strong>: 앱이 백그라운드 상태일 때 푸시 알림을 통해 이벤트를 전달한다.</li></ul></div></details><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">API 명세</summary><div class="indented"><div id="1d677da8-c803-8149-914a-f153fe140b07" class="collection-content"><h4 class="collection-title">API 명세</h4><table class="collection-content"><thead><tr><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesSelect"><path d="M8 15.126C11.8623 15.126 15.0615 11.9336 15.0615 8.06445C15.0615 4.20215 11.8623 1.00293 7.99316 1.00293C4.13086 1.00293 0.938477 4.20215 0.938477 8.06445C0.938477 11.9336 4.1377 15.126 8 15.126ZM8 13.7383C4.85547 13.7383 2.33301 11.209 2.33301 8.06445C2.33301 4.91992 4.84863 2.39746 7.99316 2.39746C11.1377 2.39746 13.6738 4.91992 13.6738 8.06445C13.6738 11.209 11.1445 13.7383 8 13.7383ZM7.62402 10.6348C7.79492 10.915 8.20508 10.9287 8.37598 10.6348L10.666 6.73145C10.8574 6.41016 10.7002 6.04102 10.3652 6.04102H5.62793C5.29297 6.04102 5.14941 6.43066 5.32031 6.73145L7.62402 10.6348Z"></path></svg></span>비고</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesTitle"><path d="M0.637695 13.1914C1.0957 13.1914 1.32812 13 1.47852 12.5215L2.24414 10.3887H6.14746L6.90625 12.5215C7.05664 13 7.2959 13.1914 7.74707 13.1914C8.22559 13.1914 8.5332 12.9043 8.5332 12.4531C8.5332 12.2891 8.50586 12.1523 8.44434 11.9678L5.41602 3.79199C5.2041 3.21777 4.82129 2.9375 4.19922 2.9375C3.60449 2.9375 3.21484 3.21777 3.0166 3.78516L-0.0322266 12.002C-0.09375 12.1797 -0.121094 12.3232 -0.121094 12.4668C-0.121094 12.918 0.166016 13.1914 0.637695 13.1914ZM2.63379 9.12402L4.17871 4.68066H4.21973L5.76465 9.12402H2.63379ZM12.2793 13.2324C13.3115 13.2324 14.2891 12.6787 14.7129 11.8037H14.7402V12.5762C14.7471 12.9863 15.0273 13.2393 15.4238 13.2393C15.834 13.2393 16.1143 12.9795 16.1143 12.5215V8.00977C16.1143 6.49902 14.9658 5.52148 13.1543 5.52148C11.7666 5.52148 10.6592 6.08887 10.2695 6.99121C10.1943 7.15527 10.1533 7.3125 10.1533 7.46289C10.1533 7.81152 10.4062 8.04395 10.7686 8.04395C11.0215 8.04395 11.2129 7.94824 11.3496 7.73633C11.7529 6.99121 12.2861 6.65625 13.1064 6.65625C14.0977 6.65625 14.6992 7.20996 14.6992 8.1123V8.67285L12.5664 8.7959C10.7686 8.8916 9.77734 9.69824 9.77734 11.0107C9.77734 12.3369 10.8096 13.2324 12.2793 13.2324ZM12.6621 12.1387C11.8008 12.1387 11.2129 11.667 11.2129 10.9561C11.2129 10.2725 11.7598 9.82129 12.7578 9.75977L14.6992 9.62988V10.3203C14.6992 11.3457 13.7969 12.1387 12.6621 12.1387Z"></path></svg></span>기능</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesText"><path d="M1.56738 3.25879H14.4258C14.7676 3.25879 15.0479 2.97852 15.0479 2.63672C15.0479 2.29492 14.7744 2.02148 14.4258 2.02148H1.56738C1.21875 2.02148 0.952148 2.29492 0.952148 2.63672C0.952148 2.97852 1.22559 3.25879 1.56738 3.25879ZM1.56738 6.84082H14.4258C14.7676 6.84082 15.0479 6.56055 15.0479 6.21875C15.0479 5.87695 14.7744 5.60352 14.4258 5.60352H1.56738C1.21875 5.60352 0.952148 5.87695 0.952148 6.21875C0.952148 6.56055 1.22559 6.84082 1.56738 6.84082ZM1.56738 10.4229H14.4258C14.7676 10.4229 15.0479 10.1426 15.0479 9.80078C15.0479 9.45898 14.7744 9.18555 14.4258 9.18555H1.56738C1.21875 9.18555 0.952148 9.45898 0.952148 9.80078C0.952148 10.1426 1.22559 10.4229 1.56738 10.4229ZM1.56738 14.0049H8.75879C9.10059 14.0049 9.38086 13.7246 9.38086 13.3828C9.38086 13.041 9.10742 12.7676 8.75879 12.7676H1.56738C1.21875 12.7676 0.952148 13.041 0.952148 13.3828C0.952148 13.7246 1.22559 14.0049 1.56738 14.0049Z"></path></svg></span>설명</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesSelect"><path d="M8 15.126C11.8623 15.126 15.0615 11.9336 15.0615 8.06445C15.0615 4.20215 11.8623 1.00293 7.99316 1.00293C4.13086 1.00293 0.938477 4.20215 0.938477 8.06445C0.938477 11.9336 4.1377 15.126 8 15.126ZM8 13.7383C4.85547 13.7383 2.33301 11.209 2.33301 8.06445C2.33301 4.91992 4.84863 2.39746 7.99316 2.39746C11.1377 2.39746 13.6738 4.91992 13.6738 8.06445C13.6738 11.209 11.1445 13.7383 8 13.7383ZM7.62402 10.6348C7.79492 10.915 8.20508 10.9287 8.37598 10.6348L10.666 6.73145C10.8574 6.41016 10.7002 6.04102 10.3652 6.04102H5.62793C5.29297 6.04102 5.14941 6.43066 5.32031 6.73145L7.62402 10.6348Z"></path></svg></span>HTTP 메소드</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesText"><path d="M1.56738 3.25879H14.4258C14.7676 3.25879 15.0479 2.97852 15.0479 2.63672C15.0479 2.29492 14.7744 2.02148 14.4258 2.02148H1.56738C1.21875 2.02148 0.952148 2.29492 0.952148 2.63672C0.952148 2.97852 1.22559 3.25879 1.56738 3.25879ZM1.56738 6.84082H14.4258C14.7676 6.84082 15.0479 6.56055 15.0479 6.21875C15.0479 5.87695 14.7744 5.60352 14.4258 5.60352H1.56738C1.21875 5.60352 0.952148 5.87695 0.952148 6.21875C0.952148 6.56055 1.22559 6.84082 1.56738 6.84082ZM1.56738 10.4229H14.4258C14.7676 10.4229 15.0479 10.1426 15.0479 9.80078C15.0479 9.45898 14.7744 9.18555 14.4258 9.18555H1.56738C1.21875 9.18555 0.952148 9.45898 0.952148 9.80078C0.952148 10.1426 1.22559 10.4229 1.56738 10.4229ZM1.56738 14.0049H8.75879C9.10059 14.0049 9.38086 13.7246 9.38086 13.3828C9.38086 13.041 9.10742 12.7676 8.75879 12.7676H1.56738C1.21875 12.7676 0.952148 13.041 0.952148 13.3828C0.952148 13.7246 1.22559 14.0049 1.56738 14.0049Z"></path></svg></span>API Path-컨트롤러</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesText"><path d="M1.56738 3.25879H14.4258C14.7676 3.25879 15.0479 2.97852 15.0479 2.63672C15.0479 2.29492 14.7744 2.02148 14.4258 2.02148H1.56738C1.21875 2.02148 0.952148 2.29492 0.952148 2.63672C0.952148 2.97852 1.22559 3.25879 1.56738 3.25879ZM1.56738 6.84082H14.4258C14.7676 6.84082 15.0479 6.56055 15.0479 6.21875C15.0479 5.87695 14.7744 5.60352 14.4258 5.60352H1.56738C1.21875 5.60352 0.952148 5.87695 0.952148 6.21875C0.952148 6.56055 1.22559 6.84082 1.56738 6.84082ZM1.56738 10.4229H14.4258C14.7676 10.4229 15.0479 10.1426 15.0479 9.80078C15.0479 9.45898 14.7744 9.18555 14.4258 9.18555H1.56738C1.21875 9.18555 0.952148 9.45898 0.952148 9.80078C0.952148 10.1426 1.22559 10.4229 1.56738 10.4229ZM1.56738 14.0049H8.75879C9.10059 14.0049 9.38086 13.7246 9.38086 13.3828C9.38086 13.041 9.10742 12.7676 8.75879 12.7676H1.56738C1.21875 12.7676 0.952148 13.041 0.952148 13.3828C0.952148 13.7246 1.22559 14.0049 1.56738 14.0049Z"></path></svg></span>API Path-상세</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesRelation"><path d="M13.1475 10.5869V3.72363C13.1475 3.25195 12.833 2.93066 12.3477 2.93066H5.48438C5.02637 2.93066 4.70508 3.27246 4.70508 3.67578C4.70508 4.07227 5.05371 4.40039 5.46387 4.40039H7.89746L10.8438 4.30469L9.59961 5.39844L3.08496 11.9199C2.92773 12.0771 2.8457 12.2686 2.8457 12.46C2.8457 12.8564 3.20801 13.2256 3.61816 13.2256C3.80957 13.2256 3.99414 13.1504 4.15137 12.9932L10.6729 6.47168L11.7803 5.22754L11.6641 8.05762V10.6074C11.6641 11.0176 11.9922 11.373 12.4023 11.373C12.8057 11.373 13.1475 11.0312 13.1475 10.5869Z"></path></svg></span>Request</th><th><span class="icon property-icon"><svg aria-hidden="true" role="graphics-symbol" viewBox="0 0 16 16" style="width:14px;height:14px;display:block;fill:rgba(55, 53, 47, 0.45);flex-shrink:0" class="typesRelation"><path d="M13.1475 10.5869V3.72363C13.1475 3.25195 12.833 2.93066 12.3477 2.93066H5.48438C5.02637 2.93066 4.70508 3.27246 4.70508 3.67578C4.70508 4.07227 5.05371 4.40039 5.46387 4.40039H7.89746L10.8438 4.30469L9.59961 5.39844L3.08496 11.9199C2.92773 12.0771 2.8457 12.2686 2.8457 12.46C2.8457 12.8564 3.20801 13.2256 3.61816 13.2256C3.80957 13.2256 3.99414 13.1504 4.15137 12.9932L10.6729 6.47168L11.7803 5.22754L11.6641 8.05762V10.6074C11.6641 11.0176 11.9922 11.373 12.4023 11.373C12.8057 11.373 13.1475 11.0312 13.1475 10.5869Z"></path></svg></span>Response</th></tr></thead><tbody><tr id="1d677da8-c803-8070-90cb-c7436d8572e4"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-pink">유저</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803807090cbc7436d8572e4?pvs=21">로그인</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8026-ba5a-f6ff7058cb98"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-pink">유저</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038026ba5af6ff7058cb98?pvs=21">회원가입</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">login</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80c9-b262-ecfc458fe095"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-pink">유저</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380c9b262ecfc458fe095?pvs=21">정보 조회</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">signup</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-802c-9fda-e0e10a40ce05"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-pink">유저</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803802c9fdae0e10a40ce05?pvs=21">프로필 수정</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-default">PUT</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/profile</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-801e-8edc-e332cb306893"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-pink">유저</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803801e8edce332cb306893?pvs=21">로그아웃</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">logout</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8007-8068-e57164105329"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-gray">친구</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380078068e57164105329?pvs=21">친구 목록 조회</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/friends</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80bd-97a6-d61082d7b2af"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-gray">친구</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380bd97a6d61082d7b2af?pvs=21">친구 검색</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">search</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-808a-9672-d18381413bd6"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-gray">친구</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803808a9672d18381413bd6?pvs=21">친구 요청 전송</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/friends/request</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80a4-b625-d98cfa3d482e"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-gray">친구</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380a4b625d98cfa3d482e?pvs=21">친구 요청 목록 조회</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/friends/requests</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-808a-b416-ca38d5190cb9"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-gray">친구</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803808ab416ca38d5190cb9?pvs=21">친구 요청 수락/거절</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-default">PUT</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/friends/requests/{requestId}</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-805f-b9ed-d9cc37d6255d"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-green">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803805fb9edd9cc37d6255d?pvs=21">채팅방 목록 조회</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/users/</td><td class="cell-Ibcq">{userId}/chatrooms</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8061-9175-c121adaa7aa5"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-green">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380619175c121adaa7aa5?pvs=21">채팅방 생성</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq"></td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8044-a8cd-cd4b5ec18dc3"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-green">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038044a8cdcd4b5ec18dc3?pvs=21">채팅방 정보 조회</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq">{chatroomId}</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8066-b112-fcf0c1c44776"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-green">채팅방</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038066b112fcf0c1c44776?pvs=21">채팅방 나가기</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-yellow">DELETE</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq">{chatroomId}/users/{userId}</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80d9-85c8-d7f6dfe304ab"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-purple">메시지</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380d985c8d7f6dfe304ab?pvs=21">채팅방 메시지 조회(이전)</a></td><td class="cell-fbLo">사용자가 특정 채팅방에 입장했을 때 , 해당 채팅방의 과거 메시지 내역을 불러오는 기능</td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq">{chatroomId}/messages</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80c4-af3d-f6a72ecf8987"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-purple">메시지</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380c4af3df6a72ecf8987?pvs=21">메시지 전송</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq">{chatroomId}/messages</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-808d-9f09-e79c5efc9a1e"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-purple">메시지</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803808d9f09e79c5efc9a1e?pvs=21">메시지 읽음 상태 업데이트</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-default">PUT</span></td><td class="cell-AvMQ">/api/chatrooms/</td><td class="cell-Ibcq">{chatroomId}/messages/read</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80e1-91fd-cf5529489366"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-orange">미디어</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380e191fdcf5529489366?pvs=21">파일 업로드</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-gray">POST</span></td><td class="cell-AvMQ">/api/media/</td><td class="cell-Ibcq">upload</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80f0-87ff-e0a109bfb794"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-orange">미디어</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380f087ffe0a109bfb794?pvs=21">파일 다운로드</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"><span class="selected-value select-value-color-pink">GET</span></td><td class="cell-AvMQ">/api/media/</td><td class="cell-Ibcq">{mediaId}/download</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80a6-b2d7-ce0016475bb3"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-blue">검색</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380a6b2d7ce0016475bb3?pvs=21">채팅 내용 검색</a></td><td class="cell-fbLo">쿼리문을 날려야하나? dto를 사용해야하나</td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/api/search/</td><td class="cell-Ibcq"></td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8066-b895-ce941403e2bb"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038066b895ce941403e2bb?pvs=21">웹소켓 연결</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/chat/</td><td class="cell-Ibcq">(이벤트 타입) CONNECT</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80c3-bd12-ce19a6450450"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380c3bd12ce19a6450450?pvs=21">채팅 메시지 실시간 수신</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/chat/</td><td class="cell-Ibcq">(이벤트 타입) MESSAGE</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80ec-a7e2-dd7b36939fc8"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380eca7e2dd7b36939fc8?pvs=21">메시지 읽음 상태 실시간 업데이트</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/chat/</td><td class="cell-Ibcq">(이벤트 타입) READ_RECEIPT</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8012-b819-ee7f5d3e90b7"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038012b819ee7f5d3e90b7?pvs=21">타이핑 상태 알림</a></td><td class="cell-fbLo">필요 없을지도</td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/chat/</td><td class="cell-Ibcq">(이벤트 타입) TYPING</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-800a-bfb1-cfb4b32b5688"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803800abfb1cfb4b32b5688?pvs=21">친구 온라인 상태 변경</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/status</td><td class="cell-Ibcq">(이벤트 타입) STATUS_CHANGE</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8059-a7bd-ff6c39fec6d4"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038059a7bdff6c39fec6d4?pvs=21">새채팅방 알림</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/chat</td><td class="cell-Ibcq">(이벤트 타입) NEW_CHATROOM</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-80cd-975b-e20a196233a4"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c80380cd975be20a196233a4?pvs=21">새 메시지 알림</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/notification</td><td class="cell-Ibcq">(이벤트 타입) NEW_MESSAGE_NOTIFICATION</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8036-86ad-c9aefea7ff28"><td class="cell-=A&lt;`"><span class="selected-value select-value-color-brown">웹소켓</span></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c803803686adc9aefea7ff28?pvs=21">새 친구 요청 알림</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ">/ws/notification</td><td class="cell-Ibcq">(이벤트 알림) FRIEND_REQUEST_NOTIFICATION</td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr><tr id="1d677da8-c803-8027-b8a7-db1a73f40294"><td class="cell-=A&lt;`"></td><td class="cell-title"><a href="https://www.notion.so/1d677da8c8038027b8a7db1a73f40294?pvs=21">제목 없음</a></td><td class="cell-fbLo"></td><td class="cell-Iz^h"></td><td class="cell-AvMQ"></td><td class="cell-Ibcq"></td><td class="cell-f&lt;Lf"></td><td class="cell-sFbF"></td></tr></tbody></table><br/><br/></div></div></details><p id="1d677da8-c803-81c9-b43e-f3d9c5289257" class="">
+</p><p id="1d677da8-c803-8061-b6f2-f924b4f24a9a" class="">
+</p><p id="1d677da8-c803-807e-adcd-d1eb359421d9" class="">
+</p><p id="1d677da8-c803-8008-a864-cebeb799acfc" class="">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
