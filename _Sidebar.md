@@ -1,8 +1,4 @@
 [🏠 Home](Home)
 
 ## 스터디 회의록
-- [Week 1](스터디 회의록 Week 1)
-- [Week 2](스터디 회의록 Week 2)
-
-## 주간 목표
-- [Week 1](주간 목표/Week 1)
+- [Week 1 : 프로젝트 스터디 진행 방향 및 과제](study_week1)
