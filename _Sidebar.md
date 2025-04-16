@@ -9,6 +9,6 @@
 `주간 목표`
 - [Week1](goal_week1)
 
-`주간 일지`
+`주간 결과`
 - [Week1](til_week1)
 - [Week2](til_week2)
