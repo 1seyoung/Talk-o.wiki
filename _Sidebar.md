@@ -3,10 +3,12 @@
 
 
 #### 스터디 회의록
-[Week1](study_week1) : 프로젝트 스터디 진행 방향 및 과제
-[Week2](study_week2) : 2주차 개발 주제 및 구현 범위 확정
+- [Week1](study_week1)
+- [Week2](study_week2)
 
-### 주간 프로젝트 목표
+#### 주간 목표
+- [Week1](goal_week1)
 
-
-### 
+#### 주간 일지
+- [Week1](til_week1)
+- [Week2](til_week2)
