@@ -13,7 +13,7 @@
 ### 2. 이번주 개발해야 하는 API
 
 ```
-회원가입               POST   /api/auth/signup
+회원가입               POST   /api/member/signup
 로그인                 POST   /api/auth/login
 로그아웃               POST   /api/auth/logout
 
