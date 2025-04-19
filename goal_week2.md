@@ -33,6 +33,59 @@
   - 초대는 `inviter`, `invitee`, `chatroom` 관계로 구성
   - 초대 상태는 `pending`, `accepted`, `rejected`
 
+
+```sql
+-- 데이터베이스 생성
+CREATE DATABASE IF NOT EXISTS chat_application;
+USE chat_application;
+
+-- 사용자 테이블 생성
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 채팅방 테이블 생성
+CREATE TABLE chatrooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NULL ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 채팅방 멤버십 테이블 생성
+CREATE TABLE room_members (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    chatroom_id INT NOT NULL,
+    role VARCHAR(20) NOT NULL COMMENT '방장, 일반 사람, 봇 등의 역할',
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_user_room (user_id, chatroom_id),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (chatroom_id) REFERENCES chatrooms(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 초대 테이블 생성
+CREATE TABLE invitations (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    chatroom_id INT NOT NULL,
+    inviter_id INT NOT NULL COMMENT '초대한 사람',
+    invitee_id INT NOT NULL COMMENT '초대받은 사람',
+    status ENUM('pending', 'accepted', 'rejected') NOT NULL DEFAULT 'pending',
+    invited_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    responded_at TIMESTAMP NULL,
+    INDEX idx_invite_status (chatroom_id, invitee_id, status),
+    FOREIGN KEY (chatroom_id) REFERENCES chatrooms(id) ON DELETE CASCADE,
+    FOREIGN KEY (inviter_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (invitee_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+```
+
+
 ### 4. 브랜치 전략
 ```
 main
